@@ -1,16 +1,19 @@
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 body {
-  background: linear-gradient(135deg, #0f172a, #1e3a8a, #06b6d4);
+  background: linear-gradient(135deg, #0f172a, #1e3a8a, #173177);
   font-family: "Times New Roman", Times, serif;
   color: white;
+  overflow-x: hidden;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 nav ul li a {
@@ -107,15 +110,16 @@ nav ul li a:hover {
   color: rgb(221, 99, 221);
 }
 .experience {
-  padding-bottom: 350px;
+  padding: 80px 0;
 }
 
 .mainhr {
   border: 0;
   width: 95%;
   margin: auto;
-  background: rgb(5, 5, 238);
+  background: rgb(131, 131, 154);
   height: 2px;
+  opacity: 0.3;
 }
 .par {
   color: rgb(131, 183, 141);
@@ -125,35 +129,75 @@ nav ul li a:hover {
 .large {
   padding-left: 130px;
   padding-top: 7px;
-  margin-bottom: 0px;
+  margin-bottom: 20px;
   font-size: 60px;
 }
-.experience .box {
-  background: white;
-  width: 72.29vw;
-  height: 2px;
-  margin: 6px auto;
-  display: flex;
+.experience{
+  padding: 0px;
 }
-.experience .vertical1 {
+.experience .box {
+  position: relative;
+  width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 60px; /* 👈 IMPORTANT */
+}
+.experience .box > div {
+  position: relative;
+  width: 18%;
+  text-align: center;
+  padding-top: 15px;
+}
+
+/* Horizontal LINE */
+.experience .box::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 108px;
+  width: 82%;
+  height: 2px;
+  background: white;
+  z-index: 1;
+}
+.experience .box > div::before {
+  content: "";
+  position: absolute;
+  top: -40px; /* 👈 horizontal line se start */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 60px;
+  
+  background: white;
+  z-index: 2; /* 👈 horizontal ke upar dikhegi */
+}
+.experience .box > div::after {
+  content: ""; /* change icon if you want */
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+}
+/* .experience .vertical1 {
   background: white;
   width: 1.6px;
   height: 120px;
 }
 .experience .vertical2 {
-  margin: 0 330px;
   background: white;
   width: 1.6px;
   height: 120px;
-}
+} */
 .experience .vertical3 {
   margin: 0 30px;
-  background: white;
+  /* background: white;
   width: 1.6px;
-  height: 120px;
+  height: 120px; */
 }
-.experience .vertical4 {
-  margin: 0 330px;
+/* .experience .vertical4 {
   background: white;
   width: 1.6px;
   height: 120px;
@@ -162,36 +206,33 @@ nav ul li a:hover {
   background: white;
   height: 120px;
   width: 1.6px;
-}
+} */
 
 .v1 {
   /* padding-top: 150px; */
-  padding-left: 250px;
-  margin-top: 20px;
+  display: block;
+  margin: 20px auto;
 }
 .about-v1 {
   padding-left: 120px;
   margin-top: 20px;
 }
 .v-head {
-  padding-top: 130px;
-  font-weight: bold;
-  width: 250px;
+  font-size: 18px;
+  margin-top: 10px;
 }
 .v-time {
-  width: 250px;
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 5px;
 }
 .v-para {
-  padding-top: 12px;
-  width: 210px;
+  font-size: 15px;
   color: #94a3b8;
-  font-size: 18px;
 }
 .v5-para {
-  font-size: 20px;
-  padding-top: 12px;
+  font-size: 14px;
   color: #94a3b8;
-  width: 150px;
 }
 .abouthead {
   padding-left: 130px;
@@ -201,7 +242,7 @@ nav ul li a:hover {
 }
 .aboutright {
   font-size: 20px;
-  color: #66ccff;
+  color: #D1D5DB;
   text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
   margin-left: 150px;
   margin-right: 150px;
@@ -251,7 +292,7 @@ section,
   margin: auto;
   width: 95%;
   border: 1px solid gray;
-  box-shadow: 0 0 10px #38bdf8;
+  box-shadow: 0 0 10px #2384ae;
   padding: 0px 10px 10px 10px;
 }
 
@@ -268,10 +309,11 @@ section,
   color: azure;
 }
 .feature-desc {
-  color: #00ffcc;
+  color: #E5E7EB;
   font-size: 20px;
   padding-left: 25px;
 }
+
 .contact-head {
   padding-left: 130px;
   padding-top: 27px;
@@ -279,12 +321,20 @@ section,
   font-size: 40px;
 }
 .contact-desc li {
-  padding-left: 180px;
   padding-top: 24px;
   font-size: 24px;
+  list-style-type: none;
 }
 .contact-desc a{
-  color: #FFD166;
+  color: #ffffff;
+  text-decoration: none;
+}
+.link-git{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 15px;
 }
 .footer {
   width: 100%;
